@@ -1,0 +1,11 @@
+[project]
+name = "osa_local_catalog"
+authors = [{ name = "Old Steel Arsenal" }]
+description = "OSA Local Catalog — distributor catalogs kept on the store's own server."
+requires-python = ">=3.14"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"

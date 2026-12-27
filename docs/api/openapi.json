@@ -1,0 +1,46 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OSA Local Catalog API",
+    "version": "1.0.0",
+    "description": "RPC API of the OSA Local Catalog extension (`osa_local_catalog`) for OpenGunstore: Distributor catalogs from RSR, Sports South and Lipsey's, downloaded with your own accounts and kept on your server.\n\nAll endpoints are Frappe *whitelisted methods* invoked as `/api/method/<dotted.path>` on a POS that has the extension installed. Unless an endpoint declares explicit HTTP verbs, it is documented here as POST. Arguments may be sent as JSON body, form data, or query string — JSON body is recommended.\n\nEvery operation carries an **Auth (derived from code)** line statically resolved from the gate the function actually executes. While the store has the extension switched off (Settings → Extensions), every gated endpoint refuses with a permission error.\n\nThe extension's DocTypes are served by Frappe's REST layer (`/api/resource/<DocType>`) — see the POS core's docs/api/frappe-rest.md; they are modelled under components.schemas and listed in reference/doctypes.md."
+  },
+  "servers": [
+    {
+      "url": "http://dev.localhost:8000",
+      "description": "local dev bench with the extension installed (safe default)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "osa_local_catalog",
+      "description": "OSA Local Catalog"
+    },
+    {
+      "name": "webhooks",
+      "description": "Inbound webhooks (guest-accessible, signature-verified)"
+    }
+  ],
+  "security": [
+    {
+      "tokenAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "tokenAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "`Authorization: token <api_key>:<api_secret>` — per-user keys, see docs/api/README.md"
+      }
+    },
+    "responses": {
+      "FrappeError": {
+        "description": "Frappe error envelope. HTTP 4xx/5xx with JSON body: `exc_type`, `exception`, `_server_messages` (JSON-encoded list of user-facing messages)."
+      }
+    },
+    "schemas": {}
+  },
+  "paths": {}
+}
